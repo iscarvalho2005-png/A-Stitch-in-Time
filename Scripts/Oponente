@@ -1,0 +1,29 @@
+using UnityEngine;
+
+public class Oponente : Personagem, ITomaDano
+{
+    protected override void Awake()
+    {
+        base.Awake();
+
+        name = "Oponente";
+        SetHealth(3f);
+        SetSpeed(1.5f);
+        SetDamage(2f);   
+    }
+
+    public void TomaDano(float damage)
+    {
+        health -= damage;
+
+        if (health <= 0f)
+        {
+            Die();
+        }
+    }
+
+    public void Die()
+    {
+        Destroy(gameObject);
+    }
+}

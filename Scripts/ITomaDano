@@ -1,0 +1,4 @@
+public interface ITomaDano
+{
+    void TomaDano(float damage);
+}

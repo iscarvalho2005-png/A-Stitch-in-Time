@@ -1,0 +1,30 @@
+using UnityEngine;
+
+public class Jogador : Personagem, ITomaDano
+{
+    protected override void Awake()
+    {
+        base.Awake();
+
+        name = "Jogador";
+        SetHealth(5f);
+        SetSpeed(2.0f);
+        SetDamage(1f);   
+    }
+
+    public void TomaDano(float damage)
+    {
+        health -= damage;
+
+        if (health <= 0f)
+        {
+            Die();
+        }
+    }
+
+    public void Die()
+    {
+        Debug.Log("O jogador perdeu!");
+        Destroy(gameObject);
+    }
+}

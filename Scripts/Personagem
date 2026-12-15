@@ -1,0 +1,31 @@
+using UnityEngine;
+
+public class Personagem : MonoBehaviour
+{
+
+    public new string name;   
+    public float health;
+    public float damage;
+
+   
+    protected virtual void Awake()
+    {
+        name = "Personagem";
+        SetSpeed(1f);
+        SetHealth(2f);
+    }
+    public virtual void SetHealth(float newHealth)
+    {
+        health = newHealth;
+    }
+
+    public virtual void SetDamage(float newDamage)
+    {
+        damage = newDamage;
+    }
+
+    public virtual void SetSpeed(float newSpeed)
+    {
+        moveSpeed = newSpeed;
+    }
+}
